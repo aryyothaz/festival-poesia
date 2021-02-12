@@ -1,0 +1,49 @@
+.scrollable-carousel {
+  position: relative;
+}
+
+.scrollable-carousel-container.posts-carousel {
+  height: 372px;
+}
+
+.scrollable-carousel-container {
+  position: relative;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollable-carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollable-carousel-back,
+.scrollable-carousel-forward {
+  position: absolute;
+  top: 42% !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50%;
+  background-color: transparent;
+}
+.scrollable-carousel-back {
+  left: 14px !important;
+}
+.scrollable-carousel-forward {
+  right: 14px !important;
+}
+
+.scrollable-carousel-control {
+  display: flex;
+  opacity: 0.5;
+}
+.scrollable-carousel-control:active {
+  transform: scale(0.8);
+}
+
+@media (max-width: 600px) {
+  .scrollable-carousel-control {
+    display: none;
+  }
+}

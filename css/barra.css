@@ -1,0 +1,34 @@
+#barra {
+  background-color: white;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.logo {
+  height: 50px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.barra-link {
+  text-transform: uppercase;
+  padding: 10px;
+  font-weight: 700;
+}
+
+.barra-link:hover {
+  text-decoration: none;
+}
+
+.verde {
+  color: #9aaa5e;
+}
+.fucsia {
+  color: #b8376a;
+}
+.naranja {
+  color: #cf694c;
+}
+.violeta {
+  color: #502353;
+}
