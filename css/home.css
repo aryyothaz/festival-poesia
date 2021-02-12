@@ -175,6 +175,7 @@
 }
 
 .video {
+  max-width: 560px;
   width: 300px;
   display: flex;
   flex: 1 1 100px;
