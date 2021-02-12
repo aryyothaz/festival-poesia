@@ -4,6 +4,10 @@
   padding-bottom: 0px;
 }
 
+.nav-item {
+  padding: 5px;
+}
+
 .logo {
   height: 50px;
   margin-top: 6px;
