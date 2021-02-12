@@ -33,14 +33,14 @@ class Barra
 
     function barra()
     {
-        $barra = '<nav id= "barra" class="container fixed-top navbar navbar-expand-lg navbar-light">
+        $barra = '<nav id= "barra" class="fixed-top navbar navbar-expand-lg navbar-light">
                     <a  href="' .  get_site_url() . '"> 
                         <img class="logo" src= "' . get_theme_file_uri("/images/logo.png") . '"/>
                     </a>
                     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <div class="collapse navbar-collapse d-flex justify-content-end" id="navbarNav">
+                    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                         <ul class="navbar-nav">
                             <li class="nav-item active">
                                 <a class="barra-link fucsia" href="' . get_site_url() . '">Inicio</a>
