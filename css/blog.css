@@ -1,0 +1,66 @@
+.invitados {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.invitado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 650px) {
+  .invitado {
+    grid-template-columns: none;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+.imagen-invitado {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.invitado-foto {
+  position: relative;
+  padding-bottom: 84.2%;
+}
+
+.foto-ratio-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.invitado-info {
+  margin: 50px;
+}
+
+.invitado-info-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.invitado-genero {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  padding: 4px 20px 4px 20px;
+  color: white;
+  text-transform: uppercase;
+}
+
+.invitado-nombre {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 0px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.invitado-biografia {
+  font-size: 14px;
+}

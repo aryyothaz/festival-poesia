@@ -35,7 +35,8 @@ class Home
     {
         global $wpdb;
         // CATEGORIA 2 ES LA DE IMAGENES DE INICIO
-        $term_query = $this->term_query(2);
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(2);
         $imagenes = $wpdb->get_results($wpdb->prepare(
             "SELECT ID
 			FROM " . $term_query . "
@@ -50,7 +51,8 @@ class Home
     {
         global $wpdb;
         // CATEGORIA 3 ES LA DE AFICHES
-        $term_query = $this->term_query(3);
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(3);
         $imagenes = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_title
 			FROM " . $term_query . "
@@ -62,35 +64,11 @@ class Home
         return $imagenes;
     }
 
-    function term_query($term)
-    {
-        global $wpdb;
-        $pre = $wpdb->prefix;
-        $term_query = $pre . 'posts';
-        if ($term != 0) {
-            $term_query = "(SELECT * FROM " . $pre . "posts
-			JOIN " . $pre . "term_relationships
-			ON " . $pre . "term_relationships.object_id = " . $pre . "posts.ID
-			WHERE " . $pre . "term_relationships.term_taxonomy_id = " . $term . ") posts";
-        }
-        return $term_query;
-    }
-
-    function colores()
-    {
-        $colores = array(
-            "942d53",
-            "b8376a",
-            "c0351c",
-            "cb651d"
-        );
-        return $colores;
-    }
-
     function afiches()
     {
         $items = $this->imagenes_afiches();
-        $colores = $this->colores();
+        $poesia = Poesia::getInstance();
+        $colores = $poesia->colores();
         $carousel = '<div class="scrollable-carousel d-flex">
 						<div id="afiches" class="scrollable-carousel-container posts-carousel d-flex align-items-center flex-grow-1">
 							<div class="scrollable-carousel-scrollable d-flex">';
@@ -259,7 +237,8 @@ class Home
     {
         global $wpdb;
         // CATEGORIA 4 ES LA DE VIDEOS
-        $term_query = $this->term_query(4);
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(4);
         $videos = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_date, post_title
 			FROM " . $term_query . "

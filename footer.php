@@ -1,5 +1,3 @@
-<?php wp_footer(); ?>
-
 <div class="footer">
     <div class="container  d-flex justify-content-between align-items-center">
         <div class="redes d-flex justify-content-between align-items-center">
@@ -21,3 +19,4 @@
 </body>
 
 </html>
+<?php wp_footer(); ?>

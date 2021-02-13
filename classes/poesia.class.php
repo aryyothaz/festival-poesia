@@ -62,6 +62,21 @@ class Poesia
 			'template_redirect',
 			array($this, 'scroll_carousel_css')
 		);
+		add_action(
+			'init',
+			array($this, 'df_disable_admin_bar')
+		);
+	}
+
+	function colores()
+	{
+		$colores = array(
+			"942d53",
+			"b8376a",
+			"c0351c",
+			"cb651d"
+		);
+		return $colores;
 	}
 
 	function create_pages_on_theme_activation()
@@ -154,11 +169,53 @@ class Poesia
 		exit();
 	}
 
+
+	function term_query($term)
+	{
+		global $wpdb;
+		$pre = $wpdb->prefix;
+		$term_query = $pre . 'posts';
+		if ($term != 0) {
+			$term_query = "(SELECT * FROM " . $pre . "posts
+			JOIN " . $pre . "term_relationships
+			ON " . $pre . "term_relationships.object_id = " . $pre . "posts.ID
+			WHERE " . $pre . "term_relationships.term_taxonomy_id = " . $term . ") posts";
+		}
+		return $term_query;
+	}
+
 	function support_setup()
 	{
 		//Incluir Thumbnails
 		add_theme_support('post-thumbnails');
 	}
+
+	function df_disable_admin_bar()
+	{
+
+		// for the admin page
+		remove_action('admin_footer', 'wp_admin_bar_render', 1000);
+		// for the front-end
+		remove_action('wp_footer', 'wp_admin_bar_render', 1000);
+
+		// css override for the admin page
+		function remove_admin_bar_style_backend()
+		{
+			echo '<style>body.admin-bar #wpcontent, body.admin-bar #adminmenu { padding-top: 0px !important; }</style>';
+		}
+		add_filter('admin_head', 'remove_admin_bar_style_backend');
+
+		// css override for the frontend
+		function remove_admin_bar_style_frontend()
+		{
+			echo '<style type="text/css" media="screen">
+			html { margin-top: 0px !important; }
+			* html body { margin-top: 0px !important; }
+			</style>';
+		}
+		add_filter('wp_head', 'remove_admin_bar_style_frontend', 99);
+	}
+
 	function scroll_carousel_js()
 	{
 		if (is_home() || is_single()) {

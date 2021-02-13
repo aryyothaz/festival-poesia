@@ -1,6 +1,6 @@
 <?php get_header();    ?>
 
-<div id="inicio" class="container-top">
+<div id="inicio" class="content container-top">
     <?php
     echo $home->bootstrap_carousel();
     echo $home->afiches();

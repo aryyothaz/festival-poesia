@@ -1,0 +1,146 @@
+<?php
+
+class Blog
+{
+
+    private static $instance;
+
+    private function __construct()
+    {
+        //Constructor
+    }
+
+    public static function getInstance()
+    {
+        if (!self::$instance) {
+            self::$instance = new self;
+        }
+
+        return self::$instance;
+    }
+
+    function setup()
+    {
+        add_action(
+            'template_redirect',
+            array($this, 'blog_css')
+        );
+        add_action(
+            'template_redirect',
+            array($this, 'blog_js')
+        );
+    }
+
+    function info_invitados()
+    {
+        global $wpdb;
+        // CATEGORIA 6 ES LA DE INVITADOS
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(6);
+        $info = $wpdb->get_results($wpdb->prepare(
+            "SELECT ID
+			FROM " . $term_query . "
+			WHERE post_type = 'post'
+            AND post_status='publish'",
+            0
+        ));
+        return $info;
+    }
+
+    function colores()
+    {
+        $colores = array(
+            "942d53",
+            "cb651d",
+            "b8376a",
+            "c0351c"
+        );
+        return $colores;
+    }
+
+    function invitados()
+    {
+        $info_invitados = $this->info_invitados();
+        $colores = $this->colores();
+        $invitados = '<div class="invitados">';
+        $indice = 0;
+        foreach ($info_invitados as $info_invitado) {
+            $color = $colores[$indice % count($colores)];
+            $direccion = $this->direccion($indice);
+            $invitados .= $this->invitado($info_invitado, $color, $direccion);
+            $indice++;
+        }
+        return $invitados . '</div>';
+    }
+
+    function direccion($indice)
+    {
+        if ($indice % 2 != 0)
+            $direccion = 'rtl';
+        else
+            $direccion = 'ltr';
+        return $direccion;
+    }
+
+    function invitado($info_invitado, $color, $direccion)
+    {
+        $genero = get_post_meta($info_invitado->ID, 'genero', true);
+        $nombre = get_post_meta($info_invitado->ID, 'nombre', true);
+        $ciudad = get_post_meta($info_invitado->ID, 'ciudad', true);
+        $año = get_post_meta($info_invitado->ID, 'año', true);
+        $biografia = get_post_meta($info_invitado->ID, 'biografia', true);
+        if ($genero == 'masculino') {
+            $invitado_genero = 'Invitado';
+        } else {
+            $invitado_genero = 'Invitada';
+        }
+        $imagen = get_the_post_thumbnail_url($info_invitado->ID);
+        $invitado = '<div class="invitado-wrapper">
+                        <div class="invitado" style="direction:' . $direccion . ';">
+                            <div class="invitado-foto">
+                                <div class="foto-ratio-wrapper">
+                                    <img class="imagen-invitado" src= "' . $imagen . '"/>
+                                </div>
+                            </div>
+                            <div class="invitado-info-wrapper">
+                                <div class="invitado-info">
+                                    <span class="invitado-genero" style="background-color:#' . $color . ';">' . $invitado_genero . '</span>
+                                    <p class="invitado-nombre" style="color:#' . $color . ';">' . $nombre . '</p>
+                                    <p class="invitado-nacimiento" style="color:#' . $color . ';">(' . $ciudad . ', ' . $año . ')</p>
+                                    <p class="invitado-biografia">' . $biografia . '</div>
+                                </div>
+                            </div>
+                        </div>';
+        return $invitado;
+    }
+
+    function blog()
+    {
+        $blog = 'blog';
+        return $blog;
+    }
+
+    function blog_js()
+    {
+        wp_enqueue_script(
+            'blog_js',
+            get_template_directory_uri() . '/js/blog.js',
+            array('jquery'),
+            hash_file('md5', get_template_directory_uri() . '/js/blog.js'),
+            true
+        );
+        wp_localize_script('blog_js', 'settings', array(
+            'ajaxurl' => admin_url('admin-ajax.php')
+        ));
+    }
+
+    function blog_css()
+    {
+        wp_enqueue_style(
+            'blog_css',
+            get_template_directory_uri() . '/css/blog.css',
+            array(),
+            hash_file('md5', get_template_directory_uri() . '/css/blog.css')
+        );
+    }
+}
