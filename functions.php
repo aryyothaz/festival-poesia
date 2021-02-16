@@ -23,3 +23,7 @@ $videos->setup();
 require_once 'classes/blog.class.php';
 $blog = Blog::getInstance();
 $blog->setup();
+
+require_once 'classes/programacion.class.php';
+$programacion = Programacion::getInstance();
+$programacion->setup();

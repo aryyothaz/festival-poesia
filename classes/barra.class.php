@@ -58,7 +58,7 @@ class Barra
                                 <a class="barra-link fucsia" href="' . get_site_url(null, '/programacion') . '">Programación</a>
                             </li>
                             <li class="nav-item">
-                                <a class="barra-link violeta" href="' . get_site_url(null, '/blog') . '">Blog</a>
+                                <a class="barra-link violeta" href="' . get_site_url(null, '/blog#blog-barra') . '">Blog</a>
                             </li>
                         </ul>
                     </div>

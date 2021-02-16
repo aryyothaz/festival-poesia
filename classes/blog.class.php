@@ -22,6 +22,14 @@ class Blog
     function setup()
     {
         add_action(
+            'wp_ajax_busqueda',
+            array($this, 'busqueda')
+        );
+        add_action(
+            'wp_ajax_nopriv_busqueda',
+            array($this, 'busqueda')
+        );
+        add_action(
             'template_redirect',
             array($this, 'blog_css')
         );
@@ -124,15 +132,15 @@ class Blog
             "SELECT ID, post_content
 			FROM " . $term_query . "
 			WHERE post_type = 'post'
-            AND post_status='publish'",
+            AND post_status='publish'
+            LIMIT 10",
             0
         ));
         return $info;
     }
 
-    function entradas()
+    function entradas($info_entradas)
     {
-        $info_entradas = $this->info_entradas();
         $entradas = '<div class="entradas">';
         foreach ($info_entradas as $info_entrada) {
             $entradas .= $this->entrada($info_entrada);
@@ -166,14 +174,40 @@ class Blog
         $blog = '<div id="blog-barra" class="d-flex justify-content-between align-items-center">
                     <img class="imagen-blog" src= "' . $imagen . '"/>
                     <div class="busqueda flex-grow-1 d-flex justify-content-center algin-items-center">
-                        <input class="barra-busqueda " type="value">
+                        <input class="barra-busqueda " type="search">
                         <button class="btn-busqueda btn-transparente"><i class="fas fa-search"></i></button>
                     </div>
                 </div>';
 
 
-        $blog .= $this->entradas();
+        $blog .= $this->entradas($this->info_entradas());
         return $blog;
+    }
+
+    function busqueda()
+    {
+        global $wpdb;
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(7);
+        $busqueda = $_POST['busqueda'];
+        $busqueda = '%' . $busqueda . '%';
+        $entradas = $wpdb->get_results($wpdb->prepare(
+            "SELECT ID, post_content FROM " . $term_query . "
+			WHERE post_title LIKE %s",
+            $busqueda
+        ));
+        if (count($entradas) > 0)
+            wp_send_json_success($this->entradas($entradas));
+        else
+            wp_send_json_success($this->nada_aqui());
+    }
+
+    function nada_aqui()
+    {
+        $nada_aqui = '<div class="entradas nada-aqui">
+                        <span class="not-found">No se encontró nada en el blog que coincida con la busqueda.</span>
+                    </div>';
+        return $nada_aqui;
     }
 
     function blog_js()

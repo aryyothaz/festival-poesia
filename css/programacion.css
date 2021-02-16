@@ -1,0 +1,36 @@
+.imagen-header {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.header {
+  position: relative;
+}
+.info-header {
+  background-color: #b8376aaa;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-top: 20px;
+  color: white;
+}
+
+.header-item {
+  margin-bottom: 0;
+}
+
+.gacetilla {
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.contenido-programacion {
+  margin: 30px;
+}

@@ -45,6 +45,10 @@
 }
 
 .entrada {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  margin-left: 50px;
+  margin-right: 50px;
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
@@ -132,6 +136,15 @@
 
 .btn-busqueda {
   margin-right: 30px;
+  cursor: pointer;
+}
+
+.btn-busqueda:focus {
+  outline: none;
+}
+
+.btn-busqueda:active {
+  color: #b8376a;
 }
 
 .btn-transparente {
@@ -139,4 +152,18 @@
   font-size: 20px;
   border: none;
   background-color: transparent;
+}
+
+.nada-aqui {
+  height: 430px;
+}
+
+.not-found {
+  font-size: 15px;
+  margin-top: 40px;
+}
+.not-found::first-letter {
+  font-size: 28px;
+  font-weight: 600;
+  color: #b8376a;
 }
