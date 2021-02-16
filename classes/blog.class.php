@@ -114,9 +114,65 @@ class Blog
         return $invitado;
     }
 
+    function info_entradas()
+    {
+        global $wpdb;
+        // CATEGORIA 7 ES LA DE ENTRADAS
+        $poesia = Poesia::getInstance();
+        $term_query = $poesia->term_query(7);
+        $info = $wpdb->get_results($wpdb->prepare(
+            "SELECT ID, post_content
+			FROM " . $term_query . "
+			WHERE post_type = 'post'
+            AND post_status='publish'",
+            0
+        ));
+        return $info;
+    }
+
+    function entradas()
+    {
+        $info_entradas = $this->info_entradas();
+        $entradas = '<div class="entradas">';
+        foreach ($info_entradas as $info_entrada) {
+            $entradas .= $this->entrada($info_entrada);
+        }
+        return $entradas . '</div>';
+    }
+
+    function entrada($info_entrada)
+    {
+        $imagen = get_the_post_thumbnail_url($info_entrada->ID);
+        $content = $info_entrada->post_content;
+        $entrada = '<div class="entrada">
+                        <div class="entrada-foto">
+                            <div class="foto-ratio-wrapper">
+                                <img class="imagen-entrada" src= "' . $imagen . '"/>
+                            </div>
+                        </div>
+                        <div class="entrada-content-wrapper">
+                            <div class="entrada-content">
+                                ' . $content . '
+                            </div>
+                        </div>
+                    </div>
+                    ';
+        return $entrada;
+    }
+
     function blog()
     {
-        $blog = 'blog';
+        $imagen = get_theme_file_uri("/images/blog-logo.png");
+        $blog = '<div id="blog-barra" class="d-flex justify-content-between align-items-center">
+                    <img class="imagen-blog" src= "' . $imagen . '"/>
+                    <div class="busqueda flex-grow-1 d-flex justify-content-center algin-items-center">
+                        <input class="barra-busqueda " type="value">
+                        <button class="btn-busqueda btn-transparente"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>';
+
+
+        $blog .= $this->entradas();
         return $blog;
     }
 

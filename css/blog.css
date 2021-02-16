@@ -27,6 +27,35 @@
   padding-bottom: 84.2%;
 }
 
+.entrada-foto {
+  position: relative;
+  padding-bottom: 84.2%;
+}
+
+.imagen-entrada {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.entradas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.entrada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 650px) {
+  .entrada {
+    grid-template-columns: none;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
 .foto-ratio-wrapper {
   position: absolute;
   width: 100%;
@@ -63,4 +92,51 @@
 
 .invitado-biografia {
   font-size: 14px;
+}
+
+.entrada-content {
+  margin: 50px;
+  overflow: hidden;
+}
+
+.entrada-content-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-blog {
+  height: 100px;
+}
+
+#blog-barra {
+  border-top: #b8376a solid 3px;
+}
+
+.barra-busqueda {
+  max-width: 250px;
+  min-width: 120px;
+  width: 80%;
+  border-radius: 25px;
+  height: 40px;
+  padding: 4px;
+}
+
+.barra-busqueda:focus {
+  outline: none;
+}
+
+.busqueda {
+  margin: 20px;
+}
+
+.btn-busqueda {
+  margin-right: 30px;
+}
+
+.btn-transparente {
+  color: #cb651d;
+  font-size: 20px;
+  border: none;
+  background-color: transparent;
 }
