@@ -28,8 +28,8 @@
 }
 
 .entrada-foto {
+  height: 300px;
   position: relative;
-  padding-bottom: 84.2%;
 }
 
 .imagen-entrada {
@@ -45,12 +45,13 @@
 }
 
 .entrada {
+  width: 100%;
   margin-top: 20px;
   margin-bottom: 20px;
   margin-left: 50px;
   margin-right: 50px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 40% auto;
 }
 
 @media (max-width: 650px) {
@@ -99,14 +100,19 @@
 }
 
 .entrada-content {
-  margin: 50px;
-  overflow: hidden;
+  margin-left: 50px;
 }
 
 .entrada-content-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin-left: 30px;
+  height: 300px;
+  overflow: hidden;
+}
+
+.entrada-content-wrapper p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .imagen-blog {

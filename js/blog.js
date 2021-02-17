@@ -30,5 +30,27 @@ jQuery(document).ready(function ($) {
             $('.btn-busqueda').click();
     });
 
+    function clamp_entrada(){
+        $('.entrada-content-wrapper').children().each(function(){
+            $(this).show();
+            $(this).css('-webkit-line-clamp','100');
+            if ($(this).offset().top + $(this).height() > $(this).parent().offset().top + $(this).parent().height()){
+                var altura_hijo=$(this).offset().top + $(this).height();
+                var altura_padre=$(this).parent().offset().top + $(this).parent().height();
+                var altura= altura_hijo - altura_padre;
+                var line_height= parseInt($(this).css('line-height'), 10);
+                var line_clamp= Math.floor(($(this).height()-altura) / line_height);
+                if(line_clamp==0){
+                    $(this).hide();
+                }
+                $(this).css('-webkit-line-clamp',line_clamp.toString());
+            }
+        });
+    }
+
+    $(window).resize(function() {
+        clamp_entrada();
+    });
+    clamp_entrada();
     
 });

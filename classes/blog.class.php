@@ -159,9 +159,9 @@ class Blog
                             </div>
                         </div>
                         <div class="entrada-content-wrapper">
-                            <div class="entrada-content">
+                            
                                 ' . $content . '
-                            </div>
+                            
                         </div>
                     </div>
                     ';
@@ -193,7 +193,9 @@ class Blog
         $busqueda = '%' . $busqueda . '%';
         $entradas = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_content FROM " . $term_query . "
-			WHERE post_title LIKE %s",
+			WHERE post_title LIKE %s
+            OR post_content LIKE %s",
+            $busqueda,
             $busqueda
         ));
         if (count($entradas) > 0)
