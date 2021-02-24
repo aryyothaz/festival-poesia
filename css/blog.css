@@ -204,6 +204,7 @@
 }
 
 .contenido-post {
+  flex: 1;
   margin: 30px;
 }
 
