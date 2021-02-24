@@ -214,7 +214,7 @@ class Blog
             "SELECT ID, post_title FROM " . $term_query . "
 			WHERE ID != %d
             ORDER BY post_date DESC
-            LIMIT 6",
+            LIMIT 8",
             $post_id
         ));
         return $entradas;
