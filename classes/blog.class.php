@@ -164,7 +164,7 @@ class Blog
                                 ' . $content . '
                         </div>
                         
-                        <a href="' . $url . '" class="leer barra-link naranja">Leer +</a>
+                        <a href="' . $url . '" class="leer naranja">Leer +</a>
                     </div>';
         return $entrada;
     }
