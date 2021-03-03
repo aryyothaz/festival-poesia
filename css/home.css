@@ -183,7 +183,7 @@
 
 @media (max-width: 650px) {
   .imagen-wrapper {
-    padding-bottom: 70%;
+    padding-bottom: 80%;
   }
   .imagen-bootstrap {
     object-position: bottom left;
