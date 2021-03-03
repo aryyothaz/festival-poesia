@@ -52,13 +52,13 @@ class Barra
                                 <a class="barra-link violeta" href="' . get_site_url(null, '/videos') . '">Videos</a>
                             </li>
                             <li class="nav-item">
-                                <a class="barra-link naranja" href="' . get_site_url(null, '/blog') . '">Invitados</a>
+                                <a class="barra-link naranja" href="' . get_site_url(null, '/invitados') . '">Invitados</a>
                             </li>
                             <li class="nav-item">
                                 <a class="barra-link fucsia" href="' . get_site_url(null, '/programacion') . '">Programación</a>
                             </li>
                             <li class="nav-item">
-                                <a class="barra-link violeta" href="' . get_site_url(null, '/blog#blog-barra') . '">Blog</a>
+                                <a class="barra-link violeta" href="' . get_site_url(null, '/blog') . '">Blog</a>
                             </li>
                         </ul>
                     </div>

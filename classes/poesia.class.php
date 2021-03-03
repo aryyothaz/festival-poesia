@@ -84,6 +84,7 @@ class Poesia
 		$this->create_page('libros');
 		$this->create_page('videos');
 		$this->create_page('blog');
+		$this->create_page('invitados');
 		$this->create_page('programacion');
 	}
 

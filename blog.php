@@ -2,7 +2,6 @@
 
 <div id="blog" class="content container-top">
     <?php
-    echo $blog->invitados();
     echo $blog->blog();
     ?>
 </div>

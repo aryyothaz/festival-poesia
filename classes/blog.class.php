@@ -129,7 +129,7 @@ class Blog
         $poesia = Poesia::getInstance();
         $term_query = $poesia->term_query(7);
         $info = $wpdb->get_results($wpdb->prepare(
-            "SELECT ID, post_content
+            "SELECT ID, post_content, post_title
 			FROM " . $term_query . "
 			WHERE post_type = 'post'
             AND post_status='publish'
@@ -153,6 +153,7 @@ class Blog
         $imagen = get_the_post_thumbnail_url($info_entrada->ID);
         $url = get_post_permalink($info_entrada->ID);
         $content = $info_entrada->post_content;
+        $titulo = $info_entrada->post_title;
         $entrada = '<div class="entrada">
                         <a href="' . $url . '" class="entrada-foto">
                             <div class="foto-ratio-wrapper">
@@ -160,7 +161,7 @@ class Blog
                             </div>
                         </a>
                         <div class="entrada-content-wrapper">
-                            
+                                <span class="post-titulo">' . $titulo . '</span>
                                 ' . $content . '
                         </div>
                         

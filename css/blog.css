@@ -120,10 +120,6 @@
   height: 100px;
 }
 
-#blog-barra {
-  border-top: #b8376a solid 3px;
-}
-
 .barra-busqueda {
   max-width: 250px;
   min-width: 120px;
@@ -279,4 +275,12 @@
   font-weight: 600;
   margin-top: 10px;
   font-size: 20px;
+}
+
+.post-titulo {
+  display: block;
+  font-variant: small-caps;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
