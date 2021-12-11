@@ -2,7 +2,12 @@
 
 <div id="libreria" class="content container-top">
     <?php
-    echo $libros->libros();
+    $user_id = wp_get_current_user()->ID;
+    if (false) {
+        echo $home->mantenimiento();
+    } else {
+        echo $libros->libros();
+    }
     ?>
 </div>
 

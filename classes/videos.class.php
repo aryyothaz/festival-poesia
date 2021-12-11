@@ -34,13 +34,10 @@ class Videos
     function video_links()
     {
         global $wpdb;
-        // CATEGORIA 4 ES LA DE VIDEOS
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(4);
         $videos = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_date, post_title
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'video'
             AND post_status='publish'
             ORDER BY post_date DESC",
             0
@@ -61,9 +58,10 @@ class Videos
 
     function video($video)
     {
+        $video_embed = get_field('video', $video->ID);
         $video = '<div class="video">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/' . $video->post_title . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>';
+                ' . $video_embed . '
+            </div>';
         return $video;
     }
 

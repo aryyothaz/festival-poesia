@@ -44,9 +44,10 @@ class Libros
     function libro($info_libro)
     {
         $imagen = get_the_post_thumbnail_url($info_libro->ID);
+        $link = get_field('link', $info_libro->ID);
         $libro = '<div class="libro  d-flex flex-column align-items-center">
                     <div class="imagen-libro-wrapper">
-                        <a href="#">
+                        <a href="' . esc_url($link) . '" rel="noreferrer noopener" target="_blank">
                         <img class="imagen-libro" src= "' . $imagen . '"/>
                         </a>
                     </div>
@@ -60,13 +61,10 @@ class Libros
     function info_libros()
     {
         global $wpdb;
-        // CATEGORIA 5 ES LA DE LIBROS
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(5);
         $info = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_title, post_content
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'libro'
             AND post_status='publish'",
             0
         ));

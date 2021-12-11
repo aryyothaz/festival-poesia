@@ -1,12 +1,5 @@
 <?php
-get_header();
-?>
-
-<div class="container container-top">
-	<div class="category-pubs">
-	</div>
-
-</div>
-<?php
-get_footer();
-?>
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	get_template_part( 404 ); exit();

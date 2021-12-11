@@ -2,7 +2,13 @@
 
 <div id="blog" class="content container-top">
     <?php
-    echo $blog->blog();
+    $user_id = wp_get_current_user()->ID;
+    if (false) {
+        echo $home->mantenimiento();
+    } else {
+        echo $blog->blog();
+    }
+
     ?>
 </div>
 

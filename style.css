@@ -17,6 +17,10 @@ body {
   flex-direction: column;
 }
 
+.mantenimiento {
+  margin-top: 30px;
+  text-align: center;
+}
 .content {
   flex: 1;
 }

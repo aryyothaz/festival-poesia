@@ -42,13 +42,10 @@ class Blog
     function info_invitados()
     {
         global $wpdb;
-        // CATEGORIA 6 ES LA DE INVITADOS
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(6);
         $info = $wpdb->get_results($wpdb->prepare(
             "SELECT ID
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'invitado'
             AND post_status='publish'",
             0
         ));
@@ -92,11 +89,12 @@ class Blog
 
     function invitado($info_invitado, $color, $direccion)
     {
-        $genero = get_post_meta($info_invitado->ID, 'genero', true);
-        $nombre = get_post_meta($info_invitado->ID, 'nombre', true);
-        $ciudad = get_post_meta($info_invitado->ID, 'ciudad', true);
-        $año = get_post_meta($info_invitado->ID, 'año', true);
-        $biografia = get_post_meta($info_invitado->ID, 'biografia', true);
+        $post_id = $info_invitado->ID;
+        $genero = get_field('genero', $post_id);
+        $nombre = get_field('nombre', $post_id);
+        $ciudad = get_field('ciudad', $post_id);
+        $año = get_field('año', $post_id);
+        $biografia = get_field('biografia', $post_id);
         if ($genero == 'masculino') {
             $invitado_genero = 'Invitado';
         } else {
@@ -125,12 +123,9 @@ class Blog
     function info_entradas()
     {
         global $wpdb;
-        // CATEGORIA 7 ES LA DE ENTRADAS
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(7);
         $info = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_content, post_title
-			FROM " . $term_query . "
+			FROM wp_posts
 			WHERE post_type = 'post'
             AND post_status='publish'
             LIMIT 10",
@@ -195,8 +190,10 @@ class Blog
         $busqueda = '%' . $busqueda . '%';
         $entradas = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_content FROM " . $term_query . "
-			WHERE post_title LIKE %s
-            OR post_content LIKE %s",
+			WHERE post_type = 'post'
+			AND post_status = 'publish'
+            AND (post_title LIKE %s
+            OR post_content LIKE %s)",
             $busqueda,
             $busqueda
         ));
@@ -209,11 +206,11 @@ class Blog
     function info_relacionadas($post_id)
     {
         global $wpdb;
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(7);
         $entradas = $wpdb->get_results($wpdb->prepare(
-            "SELECT ID, post_title FROM " . $term_query . "
-			WHERE ID != %d
+            "SELECT ID, post_title FROM wp_posts
+			WHERE post_type = 'post'
+			AND post_status = 'publish'
+			AND ID != %d
             ORDER BY post_date DESC
             LIMIT 8",
             $post_id
@@ -223,10 +220,14 @@ class Blog
 
     function relacionadas($post_id)
     {
-        $entradas = '<div class="relacionadas-wrapper">
-        <h2 class="relacionadas-titulo">Notas relacionadas</h2>';
-        $entradas .= $this->relacionadas_carousel($post_id);
-        return $entradas . '</div>';
+        $relacionadas =  $this->relacionadas_carousel($post_id);
+        $entradas = '';
+        if ($relacionadas != '') {
+            $entradas = '<div class="relacionadas-wrapper">
+                            <h2 class="relacionadas-titulo">Notas relacionadas</h2>';
+            $entradas .= $relacionadas . '</div>';
+        }
+        return $entradas;
     }
 
     function relacionada($info_relacionada)
@@ -248,14 +249,17 @@ class Blog
     function relacionadas_carousel($post_id)
     {
         $info_entradas = $this->info_relacionadas($post_id);
-        $carousel = '<div class="scrollable-carousel d-flex">
+        $carousel = '';
+        if (count($info_entradas) > 2) {
+            $carousel = '<div class="scrollable-carousel d-flex">
 						<div id="relacionadas" class="scrollable-carousel-container posts-carousel d-flex align-items-center flex-grow-1">
 							<div class="scrollable-carousel-scrollable d-flex">';
-        foreach ($info_entradas as $info_entrada) {
-            $carousel .= $this->relacionada($info_entrada);
+            foreach ($info_entradas as $info_entrada) {
+                $carousel .= $this->relacionada($info_entrada);
+            }
+            $carousel .= $this->relacionadas_controls();
         }
-
-        return $carousel . $this->relacionadas_controls();
+        return $carousel;
     }
 
     function relacionadas_controls()

@@ -34,12 +34,13 @@ class Programacion
     function programacion()
     {
         $info_programacion = $this->info_programacion();
-        $imagen = get_the_post_thumbnail_url($info_programacion->ID);
-        $nombre = get_post_meta($info_programacion->ID, 'nombre', true);
-        $fecha = get_post_meta($info_programacion->ID, 'fecha', true);
-        $frase = get_post_meta($info_programacion->ID, 'frase', true);
-        $poetas = get_post_meta($info_programacion->ID, 'poetas', true);
-        $actividades = get_post_meta($info_programacion->ID, 'actividades', true);
+        $post_id = $info_programacion->ID;
+        $imagen = get_the_post_thumbnail_url($post_id);
+        $nombre = get_field('nombre', $post_id);
+        $fecha = get_field('fecha', $post_id);
+        $frase = get_field('frase', $post_id);
+        $poetas = get_field('poetas', $post_id);
+        $actividades = get_field('actividades', $post_id);
         $programacion = '<div class="header">
                             <img class="imagen-header" src= "' . $imagen . '"/>
                             <div class="info-header">
@@ -61,13 +62,10 @@ class Programacion
     function info_programacion()
     {
         global $wpdb;
-        // CATEGORIA 8 ES LA DE PROGRAMACIONES
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(8);
         $info = $wpdb->get_results($wpdb->prepare(
-            "SELECT ID, post_title, post_content
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+            "SELECT ID, post_content
+			FROM wp_posts
+			WHERE post_type = 'programacion'
             AND post_status='publish'",
             0
         ));

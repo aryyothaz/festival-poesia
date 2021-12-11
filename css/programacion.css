@@ -33,4 +33,5 @@
 
 .contenido-programacion {
   margin: 30px;
+  white-space: pre-line;
 }

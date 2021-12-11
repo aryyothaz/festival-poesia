@@ -31,16 +31,19 @@ class Home
         );
     }
 
+    function mantenimiento()
+    {
+        $mantenimiento = '<h1 class="mantenimiento">La web está en mantenimiento</h1>';
+        return $mantenimiento;
+    }
+
     function imagenes_carousel()
     {
         global $wpdb;
-        // CATEGORIA 2 ES LA DE IMAGENES DE INICIO
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(2);
         $imagenes = $wpdb->get_results($wpdb->prepare(
             "SELECT ID
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'imagen'
 			AND post_status='publish'",
             0
         ));
@@ -50,18 +53,22 @@ class Home
     function imagenes_afiches()
     {
         global $wpdb;
-        // CATEGORIA 3 ES LA DE AFICHES
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(3);
+        $posts = get_posts(array(
+            'post_type'            => 'afiche',
+            'numberposts'    => -1,
+            'meta_key'            => 'año',
+            'orderby'            => 'meta_value',
+            'order'                => 'DESC'
+        ));
         $imagenes = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_title
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'afiche'
             AND post_status='publish'
             ORDER BY post_title DESC",
             0
         ));
-        return $imagenes;
+        return $posts;
     }
 
     function afiches()
@@ -99,7 +106,7 @@ class Home
     }
     function imagen_scroll($post_id, $ultima, $color)
     {
-        $año = get_the_title($post_id->ID);
+        $año = get_field('año', $post_id->ID);
         $imagen = get_the_post_thumbnail_url($post_id);
         if (!$ultima) {
             $linea = '<line x1="15" y1="16" x2="202" y2="16" stroke="#' . $color . '" stroke-width="3" />';
@@ -233,16 +240,13 @@ class Home
         return $texto;
     }
 
-    function video_links()
+    function info_videos()
     {
         global $wpdb;
-        // CATEGORIA 4 ES LA DE VIDEOS
-        $poesia = Poesia::getInstance();
-        $term_query = $poesia->term_query(4);
         $videos = $wpdb->get_results($wpdb->prepare(
             "SELECT ID, post_date, post_title
-			FROM " . $term_query . "
-			WHERE post_type = 'post'
+			FROM wp_posts
+			WHERE post_type = 'video'
             AND post_status='publish'
             ORDER BY post_date DESC",
             0
@@ -252,15 +256,12 @@ class Home
 
     function videos()
     {
-        $video_links = $this->video_links();
+        $info_videos = $this->info_videos();
+        $videoClass = Videos::getInstance();
         $videos = '<div class="videos-wrapper">
                         <div class="videos">
-                            <div class="video">
-                                <iframe width="560" height="315" src="https://www.youtube.com/embed/' . $video_links[0]->post_title . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                            <div class="video">
-                                <iframe width="560" height="315" src="https://www.youtube.com/embed/' . $video_links[1]->post_title . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
+                        ' . $videoClass->video($info_videos[0]) . '
+                        ' . $videoClass->video($info_videos[1]) . '
                         </div>
                         <div class="d-flex justify-content-center">
                             <a class="barra-link naranja" href="' . get_site_url(null, '/videos') . '">+ Videos</a>
