@@ -174,7 +174,7 @@ class Home
                         nos permiten contar con los invitados internacionales. 
                     </p>
                     <h2 class="titulo-principal">
-                        Para continuar por ese camino nos proponemos
+                        Viva la vida!
                     </h2>
                     <div class="puntos-principales">
                         <div class="punto-principal">
